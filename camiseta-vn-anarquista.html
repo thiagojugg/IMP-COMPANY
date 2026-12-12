@@ -34,9 +34,7 @@
     .identificador{font-size:9px;letter-spacing:.25em;color:#888;text-transform:uppercase;margin-bottom:18px}
     h1{font-family:Impact,'Arial Black',Arial,sans-serif;font-size:clamp(34px,4vw,58px);line-height:.98;letter-spacing:-.035em;margin:0;text-transform:uppercase}
     .preco-produto{display:flex;align-items:baseline;gap:12px;margin:16px 0 4px}.preco-produto del{font-size:14px;color:#999}.preco-produto strong{font-size:22px;font-weight:800;color:#111;letter-spacing:-.03em}
-    .avaliacao{display:flex;align-items:center;gap:10px;margin:17px 0 34px}
     .estrelas{display:flex;align-items:center;gap:3px}.estrela-avaliacao{border:0;background:transparent;padding:2px;color:#c9c9c9;font-size:22px;line-height:1;cursor:pointer;transition:color .18s ease,transform .18s ease}.estrela-avaliacao.ativa,.estrela-avaliacao:hover{color:#111}.estrela-avaliacao:hover{transform:scale(1.12)}.estrela-avaliacao:focus-visible{outline:1px solid #111;outline-offset:2px}.avaliacao small{font-size:10px;color:#777;letter-spacing:.08em;white-space:nowrap}
-    .avaliacao small{font-size:10px;color:#777;letter-spacing:.08em}
     .grupo{border-top:1px solid var(--linha);padding:22px 0}
     .rotulo{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
     .valor-selecao{font-size:10px;color:#777;letter-spacing:.08em}
@@ -88,7 +86,7 @@
     .instagram-rodape{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;color:#111;transition:opacity .2s ease,transform .2s ease}
     .instagram-rodape:hover{opacity:.6;transform:translateY(-1px)}
     .instagram-rodape svg{width:16px;height:16px;display:block}
-    @media(max-width:800px){.cabecalho{height:66px}.logo-cabecalho{width:84px;height:40px}.botao-sacola{right:18px}.voltar{font-size:9px}.produto{grid-template-columns:1fr;gap:30px;padding-top:20px}.galeria{gap:8px}.miniaturas{gap:8px}.detalhes{position:static;padding-top:0}h1{font-size:42px}.avaliacao{margin:14px 0 25px}}
+    @media(max-width:800px){.cabecalho{height:66px}.logo-cabecalho{width:84px;height:40px}.botao-sacola{right:18px}.voltar{font-size:9px}.produto{grid-template-columns:1fr;gap:30px;padding-top:20px}.galeria{gap:8px}.miniaturas{gap:8px}.detalhes{position:static;padding-top:0}h1{font-size:42px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
     .copyright,sup.copyright{display:none!important}
   </style>
@@ -148,22 +146,6 @@
       <div class="identificador">IMP COMPANY · VESTUÁRIO</div>
       <h1>CAMISETA VN ANARQUISTA</h1>
       <div class="preco-produto"><strong>R$ 123,90</strong></div>
-      <div class="avaliacao" data-product-id="camiseta-vn-anarquista" aria-label="Avalie este produto">
-        <div class="estrelas" id="estrelas-avaliacao" role="group" aria-label="Escolha uma nota de 1 a 5">
-          <button class="estrela-avaliacao" type="button" data-rating="1" aria-label="1 estrela" aria-pressed="false">★</button>
-          <button class="estrela-avaliacao" type="button" data-rating="2" aria-label="2 estrelas" aria-pressed="false">★</button>
-          <button class="estrela-avaliacao" type="button" data-rating="3" aria-label="3 estrelas" aria-pressed="false">★</button>
-          <button class="estrela-avaliacao" type="button" data-rating="4" aria-label="4 estrelas" aria-pressed="false">★</button>
-          <button class="estrela-avaliacao" type="button" data-rating="5" aria-label="5 estrelas" aria-pressed="false">★</button>
-        </div>
-        <small id="texto-avaliacao">Avalie este produto</small>
-      </div>
-      <div class="grupo">
-        <div class="rotulo"><span>Cor</span><span class="valor-selecao">Preta</span></div>
-        <div class="cores">
-          <button class="cor" type="button" aria-label="Cor preta selecionada" aria-pressed="true"><span class="amostra preta"></span></button>
-        </div>
-      </div>
       <div class="grupo">
         <div class="rotulo"><span>Tamanho</span><span class="valor-selecao" id="size-label">Selecione</span></div>
         <div class="tamanhos">
@@ -236,6 +218,5 @@
   <script>
     (()=>{const links=document.querySelectorAll('a[href]');links.forEach(link=>link.addEventListener('click',event=>{if(link.target||event.metaKey||event.ctrlKey||event.shiftKey)return;const target=new URL(link.href,location.href);if(target.origin!==location.origin||target.pathname===location.pathname)return;event.preventDefault();document.body.style.opacity='.65';document.body.style.transition='opacity .25s';setTimeout(()=>location.href=target.href,250);}));})();
   </script>
-  <script src="assets/product-reviews.js" defer></script>
 </body>
 </html>
