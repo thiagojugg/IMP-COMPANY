@@ -194,7 +194,21 @@
       };
       let cor = 'Preta';
       let tamanho = '';
-      const variantIdDisponivel = '713eb4db-9c0c-4101-9968-35f0d40031a1';
+      const variantIds = {
+        Preta: {
+          P: '8bd1abd2-9468-4db2-b1a6-0c5613640d92',
+          M: 'c4ab9c99-f63d-4a62-bba7-b5a1f668b231',
+          G: '713eb4db-9c0c-4101-9968-35f0d40031a1',
+          GG: '85abc959-fb06-41c5-9c2c-f6db89635930'
+        },
+        Bege: {
+          P: 'fdb50a4f-22e0-4d8f-88ab-e93037734d1d',
+          M: '7486a668-5a17-41aa-bbfb-9deca14eea1a',
+          G: 'ce7b6ba2-2593-459a-983f-5ea21eeaed67',
+          GG: 'a480c0ef-b303-4a3a-b080-bc2d35eaacae'
+        }
+      };
+      let variantIdAtual = '';
       let carrinho = [];
       let estoqueAtual = 0;
       const API_URL = 'https://imp-company-payments-uwq7.onrender.com';
@@ -224,7 +238,7 @@
         const comprar = document.getElementById('comprar');
         const adicionarBotao = document.getElementById('adicionar');
         const mensagem = document.getElementById('disponibilidade-estoque');
-        const variacaoCorreta = cor === 'Preta' && tamanho === 'G';
+        const variantIdAtual = variantIds[cor]?.[tamanho] || '';
         estoqueAtual = 0;
         if (!tamanho) {
           comprar.disabled = true;
@@ -234,7 +248,7 @@
           mensagem.textContent = 'Selecione uma variação para consultar a disponibilidade.';
           return;
         }
-        if (!variacaoCorreta) {
+        if (!variantIdAtual) {
           comprar.disabled = true;
           comprar.setAttribute('aria-disabled', 'true');
           comprar.textContent = 'ESGOTADO';
@@ -248,7 +262,7 @@
         adicionarBotao.disabled = true;
         mensagem.textContent = 'Consultando disponibilidade...';
         try {
-          const resposta = await fetch(API_URL + '/api/stock?variantId=' + encodeURIComponent(variantIdDisponivel), { cache: 'no-store' });
+          const resposta = await fetch(API_URL + '/api/stock?variantId=' + encodeURIComponent(variantIdAtual), { cache: 'no-store' });
           if (!resposta.ok) throw new Error('Falha ao consultar estoque');
           const dados = await resposta.json();
           estoqueAtual = Math.max(0, Number(dados.stock) || 0);
@@ -258,7 +272,7 @@
           comprar.textContent = disponivel ? 'COMPRAR AGORA' : 'ESGOTADO';
           adicionarBotao.disabled = !disponivel;
           mensagem.textContent = disponivel
-            ? estoqueAtual + (estoqueAtual === 1 ? ' unidade disponível — Preta / G.' : ' unidades disponíveis — Preta / G.')
+            ? estoqueAtual + (estoqueAtual === 1 ? ' unidade disponível — ' + cor + ' / ' + tamanho + '.' : ' unidades disponíveis — ' + cor + ' / ' + tamanho + '.')
             : 'Esta variação está esgotada.';
         } catch (_) {
           comprar.disabled = true;
@@ -282,16 +296,16 @@
       }
       function salvar() { localStorage.setItem('imp-carrinho',JSON.stringify(carrinho)); renderizarCarrinho(); }
       function adicionar(abrir) {
-        if (!(cor === 'Preta' && tamanho === 'G') || estoqueAtual < 1) {
-          document.getElementById('disponibilidade-estoque').textContent = 'Apenas a variação Preta / G está disponível.';
+        if (!variantIds[cor]?.[tamanho] || estoqueAtual < 1) {
+          document.getElementById('disponibilidade-estoque').textContent = 'Esta variação não está disponível no momento.';
           return;
         }
-        if (carrinho.some(item => item.nome === 'CAMISETA IMP GENGAR DROP #1' && item.cor === 'Preta' && item.tamanho === 'G')) {
+        if (carrinho.some(item => item.variantId === variantIdAtual)) {
           alert('Esta variação já está na sua sacola.');
           return;
         }
         if (!tamanho) { document.getElementById('tamanho-atual').textContent = 'Escolha P, M, G ou GG'; document.querySelector('.grupo:nth-of-type(2)').scrollIntoView({behavior:'smooth',block:'center'}); return; }
-        carrinho.push({nome:'CAMISETA IMP GENGAR DROP #1',cor,tamanho,variantId:variantIdDisponivel,imagem:imagens[cor][0].src});
+        carrinho.push({nome:'CAMISETA IMP GENGAR DROP #1',cor,tamanho,variantId:variantIdAtual,imagem:imagens[cor][0].src});
         salvar();
         if (abrir) window.location.href='carrinho.html';
         else { const b=document.getElementById('adicionar'); b.textContent='Adicionado ao carrinho'; setTimeout(()=>b.textContent='Adicionar ao carrinho',1500); }
